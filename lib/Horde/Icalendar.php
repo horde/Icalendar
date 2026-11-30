@@ -599,7 +599,9 @@ class Horde_Icalendar
             $container = false;
             $vCal = $text;
         }
-        $vCal = trim($vCal);
+        // Tolerate doubled carriage returns ("\r\r\n") produced by faulty
+        // line ending conversions.
+        $vCal = preg_replace('/\r{2,}\n/', "\r\n", trim($vCal));
 
         // Extract all subcomponents.
         $matches = $components = null;
