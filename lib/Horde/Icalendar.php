@@ -738,6 +738,11 @@ class Horde_Icalendar
                         preg_match_all('/' . $separator . '([^' . $separator . ']*)/', $separator . $value, $values);
 
                         foreach ($values[1] as $value) {
+                            if ($tag == 'RDATE'
+                                && ($params['VALUE'] ?? null) == 'PERIOD') {
+                                $dates[] = $this->_parsePeriod($value);
+                                continue;
+                            }
                             $stamp = $this->_parseDateTime($value);
                             if (!is_int($stamp)) {
                                 continue;
@@ -1053,7 +1058,9 @@ class Horde_Icalendar
                     if ($value === null) {
                         continue 2;
                     }
-                    if (!is_array($value) || isset($value['year'])) {
+                    if (!is_array($value)
+                        || isset($value['year'])
+                        || isset($value['start'])) {
                         $value = $attribute['values'];
                     }
                     $dates = [];
