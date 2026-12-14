@@ -33,9 +33,6 @@
         "horde/util": "^3 || dev-FRAMEWORK_6_0"
     },
     "require-dev": {},
-    "suggest": {
-        "horde/test": "^3 || dev-FRAMEWORK_6_0"
-    },
     "autoload": {
         "psr-0": {
             "Horde_Icalendar": "lib/"
@@ -46,7 +43,8 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Horde\\Icalendar\\Test\\": "test/"
+            "Horde\\Icalendar\\Test\\": "test/",
+            "Horde\\Icalendar\\Test\\Unnamespaced\\": "test/Horde/Icalendar/"
         }
     },
     "config": {
