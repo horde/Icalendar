@@ -103,7 +103,7 @@ class Reader
         $count = count($lines);
 
         // Expect opening BEGIN:VCALENDAR or BEGIN:VCARD
-        if ($index < $count && $lines[$index]->name === 'BEGIN') {
+        if ($lines[$index]->name === 'BEGIN') {
             $rootType = strtoupper($lines[$index]->value);
             $index++;
         } else {

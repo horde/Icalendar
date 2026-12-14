@@ -42,6 +42,9 @@ final class Attendee
 
     /**
      * Create from raw email + parameters for programmatic construction.
+     *
+     * @param string[] $delegatedTo
+     * @param string[] $delegatedFrom
      */
     public static function create(
         string $email,
