@@ -740,9 +740,27 @@ class Horde_Icalendar
                             if (!is_int($stamp)) {
                                 continue;
                             }
-                            $dates[] = ['year' => date('Y', $stamp),
-                                'month' => date('m', $stamp),
-                                'mday' => date('d', $stamp)];
+                            $parts = explode('T', $value);
+                            if (count($parts) === 1) {
+                                $date = $this->_parseDate($value);
+                            } elseif ($base == 'STANDARD' || $base == 'DAYLIGHT' || $tzid) {
+                                // A transition time may not exist in the server's timezone.
+                                $date = $this->_parseDate($parts[0]);
+                                $time = $this->_parseTime($parts[1]);
+                                $date['hour'] = $time['hour'];
+                                $date['min'] = $time['minute'];
+                                $date['sec'] = $time['second'];
+                            } else {
+                                $date = [
+                                    'year' => date('Y', $stamp),
+                                    'month' => date('m', $stamp),
+                                    'mday' => date('d', $stamp),
+                                    'hour' => date('H', $stamp),
+                                    'min' => date('i', $stamp),
+                                    'sec' => date('s', $stamp),
+                                ];
+                            }
+                            $dates[] = $date;
                         }
                         $this->setAttribute($tag, $dates[0] ?? null, $params, true, $dates);
                         break;
@@ -1027,17 +1045,25 @@ class Horde_Icalendar
                     // Comma seperated dates.
                 case 'EXDATE':
                 case 'RDATE':
-                    $floating = $base == 'STANDARD' || $base == 'DAYLIGHT';
+                    $floating = $base == 'STANDARD' || $base == 'DAYLIGHT' || isset($params['TZID']);
+                    // The parser stores the first date in value and the full
+                    // list in values. Callers can also supply a list directly.
+                    if ($value === null) {
+                        continue 2;
+                    }
+                    if (!is_array($value) || isset($value['year'])) {
+                        $value = $attribute['values'];
+                    }
                     $dates = [];
+                    $type = $params['VALUE'] ?? 'DATE-TIME';
                     foreach ($value as $date) {
-                        if (isset($params['VALUE'])) {
-                            if ($params['VALUE'] == 'DATE') {
-                                $dates[] = $this->_exportDate($date, '000000');
-                            } elseif ($params['VALUE'] == 'PERIOD') {
-                                $dates[] = $this->_exportPeriod($date);
-                            } else {
-                                $dates[] = $this->_exportDateTime($date, $floating);
-                            }
+                        if ($type == 'DATE') {
+                            $dates[] = $this->_exportDate($date, '000000');
+                        } elseif ($type == 'PERIOD') {
+                            $dates[] = $this->_exportPeriod($date);
+                        } elseif ($floating && is_array($date)) {
+                            // Keep wall-clock fields intact across local timezone gaps.
+                            $dates[] = (new Horde_Date($date, 'UTC'))->toICalendar(true);
                         } else {
                             $dates[] = $this->_exportDateTime($date, $floating);
                         }
