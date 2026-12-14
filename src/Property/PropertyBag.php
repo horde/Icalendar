@@ -31,7 +31,7 @@ use Horde\Icalendar\Parser\Parameter;
  */
 final class PropertyBag
 {
-    /** @var Property[] */
+    /** @var list<Property> */
     private array $properties = [];
 
     /**
@@ -77,7 +77,7 @@ final class PropertyBag
     /**
      * Get all occurrences of a property by name.
      *
-     * @return Property[]
+     * @return list<Property>
      */
     public function getAll(string $name): array
     {
@@ -96,7 +96,7 @@ final class PropertyBag
     /**
      * Get all raw values for a property name.
      *
-     * @return string[]
+     * @return list<string>
      */
     public function getAllValues(string $name): array
     {
@@ -188,8 +188,7 @@ final class PropertyBag
         foreach ($this->properties as $key => $prop) {
             if ($prop->getName() === $name) {
                 if ($seen === $index) {
-                    unset($this->properties[$key]);
-                    $this->properties = array_values($this->properties);
+                    array_splice($this->properties, $key, 1);
                     return;
                 }
                 $seen++;
@@ -200,7 +199,7 @@ final class PropertyBag
     /**
      * Get all properties in insertion order.
      *
-     * @return Property[]
+     * @return list<Property>
      */
     public function all(): array
     {
@@ -210,7 +209,7 @@ final class PropertyBag
     /**
      * Get unique property names present in the bag.
      *
-     * @return string[]
+     * @return list<string>
      */
     public function names(): array
     {
@@ -226,7 +225,7 @@ final class PropertyBag
     /**
      * Serialize all properties to content-line strings (without folding).
      *
-     * @return string[]
+     * @return list<string>
      */
     public function toContentLines(): array
     {

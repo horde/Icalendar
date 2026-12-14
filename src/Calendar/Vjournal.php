@@ -128,7 +128,11 @@ class Vjournal extends AbstractComponent
         return array_map('trim', explode(',', $raw));
     }
 
-    /** Set the categories for this journal entry. */
+    /**
+     * Set the categories for this journal entry.
+     *
+     * @param string[] $categories
+     */
     public function setCategories(array $categories): void
     {
         $this->setProperty('CATEGORIES', implode(',', $categories));

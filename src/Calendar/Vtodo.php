@@ -292,7 +292,11 @@ class Vtodo extends AbstractComponent
         return array_map('trim', explode(',', $raw));
     }
 
-    /** Set the todo categories. */
+    /**
+     * Set the todo categories.
+     *
+     * @param string[] $categories
+     */
     public function setCategories(array $categories): void
     {
         $this->setProperty('CATEGORIES', implode(',', $categories));

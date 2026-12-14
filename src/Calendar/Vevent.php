@@ -361,7 +361,11 @@ class Vevent extends AbstractComponent
         return array_map('trim', explode(',', $raw));
     }
 
-    /** Set the event categories. */
+    /**
+     * Set the event categories.
+     *
+     * @param string[] $categories
+     */
     public function setCategories(array $categories): void
     {
         $this->setProperty('CATEGORIES', implode(',', $categories));
