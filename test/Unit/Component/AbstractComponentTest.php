@@ -361,4 +361,26 @@ class AbstractComponentTest extends TestCase
 
         $this->assertSame($input, $output);
     }
+
+    public function testRoundTripRecurrenceDateProperties(): void
+    {
+        $input = implode("\r\n", [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Test//EN',
+            'BEGIN:VEVENT',
+            'UID:recurrence-round-trip@example.com',
+            'EXDATE;VALUE=DATE:20261208,20261215',
+            'EXDATE;TZID=America/Denver:20260308T023000,20260315T023000',
+            'RDATE;TZID=America/Denver:20260308T023000,20260315T023000',
+            'RDATE;VALUE=PERIOD:20261210T135523Z/PT1H,20261211T090000Z/20261211T100000Z',
+            'END:VEVENT',
+            'END:VCALENDAR',
+            '',
+        ]);
+
+        $component = AbstractComponent::fromString($input);
+
+        $this->assertSame($input, $component->toString());
+    }
 }

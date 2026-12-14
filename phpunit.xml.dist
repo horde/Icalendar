@@ -10,6 +10,7 @@
     <testsuites>
         <testsuite name="unit">
             <directory>test/Unit</directory>
+            <directory>test/Horde/Icalendar</directory>
         </testsuite>
     </testsuites>
 

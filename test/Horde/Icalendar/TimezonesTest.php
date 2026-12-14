@@ -1,34 +1,22 @@
 <?php
 
-/**
- * @category   Horde
- * @package    Icalendar
- * @subpackage UnitTests
- */
+namespace Horde\Icalendar\Test\Unnamespaced;
 
-namespace Horde\Icalendar;
-
+use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Horde_Test_Case;
+use PHPUnit\Framework\TestCase;
 use Horde_Icalendar;
 use Horde_Date;
 
-/**
- * @category   Horde
- * @package    Icalendar
- * @subpackage UnitTests
- * @coversNothing
- */
-class TimezonesTest extends Horde_Test_Case
+#[CoversNothing]
+class TimezonesTest extends TestCase
 {
-    public function setUp(): void
+    protected function setUp(): void
     {
+        parent::setUp();
         date_default_timezone_set('UTC');
     }
 
-    /**
-     * @dataProvider timezones
-     */
     #[DataProvider('timezones')]
     public function testFile($file)
     {
@@ -54,7 +42,7 @@ class TimezonesTest extends Horde_Test_Case
         );
     }
 
-    public static function timezones()
+    public static function timezones(): array
     {
         return array_map(
             function ($a) {

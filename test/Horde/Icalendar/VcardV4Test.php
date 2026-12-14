@@ -1,30 +1,21 @@
 <?php
 
-/**
- * @category   Horde
- * @package    Icalendar
- * @subpackage UnitTests
- */
+namespace Horde\Icalendar\Test\Unnamespaced;
 
-namespace Horde\Icalendar;
-
-use AllowDynamicProperties;
-use Horde_Test_Case;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\TestCase;
 use Horde_Icalendar_Vcard;
 use Horde_Icalendar;
-use Horde_Icalendar_Exception;
 
-/**
- * @category   Horde
- * @package    Icalendar
- * @subpackage UnitTests
- * @coversNothing
- */
-#[AllowDynamicProperties]
-class VcardV4Test extends Horde_Test_Case
+#[CoversNothing]
+class VcardV4Test extends TestCase
 {
-    public function setUp(): void
+    private Horde_Icalendar_Vcard $blank;
+    private Horde_Icalendar_Vcard $loaded;
+
+    protected function setUp(): void
     {
+        parent::setUp();
         date_default_timezone_set('UTC');
         $this->blank = new Horde_Icalendar_Vcard('4.0');
         $ical = new Horde_Icalendar_Vcard('4.0');

@@ -1,24 +1,14 @@
 <?php
 
-/**
- * @category   Horde
- * @package    Icalendar
- * @subpackage UnitTests
- */
+namespace Horde\Icalendar\Test\Unnamespaced;
 
-namespace Horde\Icalendar;
-
-use Horde_Test_Case;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\TestCase;
 use Horde_Icalendar;
 use Horde_Date;
 
-/**
- * @category   Horde
- * @package    Icalendar
- * @subpackage UnitTests
- * @coversNothing
- */
-class ParseTest extends Horde_Test_Case
+#[CoversNothing]
+class ParseTest extends TestCase
 {
     public function testEmptyData()
     {

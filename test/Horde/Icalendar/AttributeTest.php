@@ -1,23 +1,13 @@
 <?php
 
-/**
- * @category   Horde
- * @package    Icalendar
- * @subpackage UnitTests
- */
+namespace Horde\Icalendar\Test\Unnamespaced;
 
-namespace Horde\Icalendar;
-
-use Horde_Test_Case;
+use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\TestCase;
 use Horde_Icalendar;
 
-/**
- * @category   Horde
- * @package    Icalendar
- * @subpackage UnitTests
- * @coversNothing
- */
-class AttributeTest extends Horde_Test_Case
+#[CoversNothing]
+class AttributeTest extends TestCase
 {
     public function testDates()
     {

@@ -1,25 +1,15 @@
 <?php
 
-/**
- * @category   Horde
- * @package    Icalendar
- * @subpackage UnitTests
- */
+namespace Horde\Icalendar\Test\Unnamespaced;
 
-namespace Horde\Icalendar;
-
+use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\Attributes\Depends;
-use Horde_Test_Case;
+use PHPUnit\Framework\TestCase;
 use Horde_Icalendar;
 use Horde_Icalendar_Vfreebusy;
 
-/**
- * @category   Horde
- * @package    Icalendar
- * @subpackage UnitTests
- * @coversNothing
- */
-class FreeBusyTest extends Horde_Test_Case
+#[CoversNothing]
+class FreeBusyTest extends TestCase
 {
     public function testRead()
     {
@@ -140,9 +130,6 @@ class FreeBusyTest extends Horde_Test_Case
         return $vfb;
     }
 
-    /**
-     * @depends testRead
-     */
     #[Depends('testRead')]
     public function testMerge($vfb)
     {
