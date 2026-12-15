@@ -26,16 +26,16 @@ namespace Horde\Icalendar\Parser;
  * @param string   $name   Parameter name (uppercase-normalized)
  * @param string[] $values Parameter values (always array; single value = 1-element)
  */
-final readonly class Parameter
+final class Parameter
 {
     /** @var string[] */
-    public array $values;
+    public readonly array $values;
 
     /**
      * @param string[] $values
      */
     public function __construct(
-        public string $name,
+        public readonly string $name,
         array $values,
     ) {
         $this->values = array_values($values);

@@ -25,7 +25,7 @@ namespace Horde\Icalendar\Enum;
  *
  * No default — absence means the property is not set.
  */
-final readonly class CalendarMethod
+final class CalendarMethod
 {
     public const PUBLISH = 'PUBLISH';
     public const REQUEST = 'REQUEST';
@@ -49,7 +49,7 @@ final readonly class CalendarMethod
 
     /** Create instance wrapping the given value. */
     private function __construct(
-        public string $value,
+        public readonly string $value,
     ) {}
 
     /** Create an instance from a raw string value. */

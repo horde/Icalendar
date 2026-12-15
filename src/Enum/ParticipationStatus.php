@@ -27,7 +27,7 @@ namespace Horde\Icalendar\Enum;
  * are preserved. The effective() method returns the RFC-mandated default
  * (NEEDS-ACTION) when the value is unknown.
  */
-final readonly class ParticipationStatus
+final class ParticipationStatus
 {
     public const NEEDS_ACTION = 'NEEDS-ACTION';
     public const ACCEPTED = 'ACCEPTED';
@@ -51,7 +51,7 @@ final readonly class ParticipationStatus
 
     /** Create instance wrapping the given value. */
     private function __construct(
-        public string $value,
+        public readonly string $value,
     ) {}
 
     /** Create an instance from a raw string value. */

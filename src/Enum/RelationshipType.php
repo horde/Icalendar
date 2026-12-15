@@ -25,7 +25,7 @@ namespace Horde\Icalendar\Enum;
  *
  * No default — absence means the property is not set.
  */
-final readonly class RelationshipType
+final class RelationshipType
 {
     public const PARENT = 'PARENT';
     public const CHILD = 'CHILD';
@@ -39,7 +39,7 @@ final readonly class RelationshipType
 
     /** Create instance wrapping the given value. */
     private function __construct(
-        public string $value,
+        public readonly string $value,
     ) {}
 
     /** Create an instance from a raw string value. */

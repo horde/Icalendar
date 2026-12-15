@@ -25,7 +25,7 @@ namespace Horde\Icalendar\Enum;
  *
  * Default per RFC: INDIVIDUAL.
  */
-final readonly class CuType
+final class CuType
 {
     public const INDIVIDUAL = 'INDIVIDUAL';
     public const GROUP = 'GROUP';
@@ -45,7 +45,7 @@ final readonly class CuType
 
     /** Create instance wrapping the given value. */
     private function __construct(
-        public string $value,
+        public readonly string $value,
     ) {}
 
     /** Create an instance from a raw string value. */

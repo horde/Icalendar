@@ -25,7 +25,7 @@ namespace Horde\Icalendar\Enum;
  *
  * Default per RFC: SERVER.
  */
-final readonly class ScheduleAgent
+final class ScheduleAgent
 {
     public const SERVER = 'SERVER';
     public const CLIENT = 'CLIENT';
@@ -41,7 +41,7 @@ final readonly class ScheduleAgent
 
     /** Create instance wrapping the given value. */
     private function __construct(
-        public string $value,
+        public readonly string $value,
     ) {}
 
     /** Create an instance from a raw string value. */

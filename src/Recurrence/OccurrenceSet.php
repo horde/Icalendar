@@ -31,10 +31,10 @@ use Traversable;
  *
  * @implements IteratorAggregate<int, DateTimeImmutable>
  */
-final readonly class OccurrenceSet implements Countable, IteratorAggregate
+final class OccurrenceSet implements Countable, IteratorAggregate
 {
     /** @var list<DateTimeImmutable> */
-    private array $dates;
+    private readonly array $dates;
 
     /**
      * @param list<DateTimeImmutable> $dates Occurrence dates (will be sorted)

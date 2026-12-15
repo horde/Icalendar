@@ -25,7 +25,7 @@ namespace Horde\Icalendar\Enum;
  *
  * Default per RFC: BUSY.
  */
-final readonly class FreeBusyType
+final class FreeBusyType
 {
     public const FREE = 'FREE';
     public const BUSY = 'BUSY';
@@ -43,7 +43,7 @@ final readonly class FreeBusyType
 
     /** Create instance wrapping the given value. */
     private function __construct(
-        public string $value,
+        public readonly string $value,
     ) {}
 
     /** Create an instance from a raw string value. */

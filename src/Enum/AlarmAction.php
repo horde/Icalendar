@@ -25,7 +25,7 @@ namespace Horde\Icalendar\Enum;
  *
  * No default — absence means the property is not set.
  */
-final readonly class AlarmAction
+final class AlarmAction
 {
     public const AUDIO = 'AUDIO';
     public const DISPLAY = 'DISPLAY';
@@ -39,7 +39,7 @@ final readonly class AlarmAction
 
     /** Create instance wrapping the given value. */
     private function __construct(
-        public string $value,
+        public readonly string $value,
     ) {}
 
     /** Create an instance from a raw string value. */

@@ -25,7 +25,7 @@ namespace Horde\Icalendar\Enum;
  *
  * Default per RFC: REQ-PARTICIPANT.
  */
-final readonly class AttendeeRole
+final class AttendeeRole
 {
     public const CHAIR = 'CHAIR';
     public const REQ_PARTICIPANT = 'REQ-PARTICIPANT';
@@ -43,7 +43,7 @@ final readonly class AttendeeRole
 
     /** Create instance wrapping the given value. */
     private function __construct(
-        public string $value,
+        public readonly string $value,
     ) {}
 
     /** Create an instance from a raw string value. */

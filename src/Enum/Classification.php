@@ -25,7 +25,7 @@ namespace Horde\Icalendar\Enum;
  *
  * Default per RFC: PUBLIC.
  */
-final readonly class Classification
+final class Classification
 {
     public const PUBLIC = 'PUBLIC';
     public const PRIVATE = 'PRIVATE';
@@ -41,7 +41,7 @@ final readonly class Classification
 
     /** Create instance wrapping the given value. */
     private function __construct(
-        public string $value,
+        public readonly string $value,
     ) {}
 
     /** Create an instance from a raw string value. */

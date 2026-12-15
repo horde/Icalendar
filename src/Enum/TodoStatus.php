@@ -25,7 +25,7 @@ namespace Horde\Icalendar\Enum;
  *
  * No default — absence means the property is not set.
  */
-final readonly class TodoStatus
+final class TodoStatus
 {
     public const NEEDS_ACTION = 'NEEDS-ACTION';
     public const COMPLETED = 'COMPLETED';
@@ -41,7 +41,7 @@ final readonly class TodoStatus
 
     /** Create instance wrapping the given value. */
     private function __construct(
-        public string $value,
+        public readonly string $value,
     ) {}
 
     /** Create an instance from a raw string value. */

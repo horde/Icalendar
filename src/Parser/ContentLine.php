@@ -28,7 +28,7 @@ namespace Horde\Icalendar\Parser;
  * duration decoding, etc.) is NOT performed here — that's the job of
  * higher layers.
  */
-final readonly class ContentLine
+final class ContentLine
 {
     /**
      * @param string|null              $group      vCard group prefix (e.g. "item1"), null if absent
@@ -40,13 +40,13 @@ final readonly class ContentLine
      * @param ParseError[]             $errors     Recoverable parse errors encountered
      */
     public function __construct(
-        public ?string $group,
-        public string $name,
-        public array $parameters,
-        public string $value,
-        public int $lineNumber,
-        public int $byteOffset,
-        public array $errors = [],
+        public readonly ?string $group,
+        public readonly string $name,
+        public readonly array $parameters,
+        public readonly string $value,
+        public readonly int $lineNumber,
+        public readonly int $byteOffset,
+        public readonly array $errors = [],
     ) {}
 
     /** Check whether a parameter exists by name. */

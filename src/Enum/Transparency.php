@@ -25,7 +25,7 @@ namespace Horde\Icalendar\Enum;
  *
  * Default per RFC: OPAQUE.
  */
-final readonly class Transparency
+final class Transparency
 {
     public const OPAQUE = 'OPAQUE';
     public const TRANSPARENT = 'TRANSPARENT';
@@ -39,7 +39,7 @@ final readonly class Transparency
 
     /** Create instance wrapping the given value. */
     private function __construct(
-        public string $value,
+        public readonly string $value,
     ) {}
 
     /** Create an instance from a raw string value. */

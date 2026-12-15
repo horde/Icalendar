@@ -25,7 +25,7 @@ namespace Horde\Icalendar\Enum;
  *
  * No default — absence means the property is not set.
  */
-final readonly class JournalStatus
+final class JournalStatus
 {
     public const DRAFT = 'DRAFT';
     public const FINAL = 'FINAL';
@@ -39,7 +39,7 @@ final readonly class JournalStatus
 
     /** Create instance wrapping the given value. */
     private function __construct(
-        public string $value,
+        public readonly string $value,
     ) {}
 
     /** Create an instance from a raw string value. */

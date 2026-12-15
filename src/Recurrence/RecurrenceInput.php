@@ -28,7 +28,7 @@ use DateTimeImmutable;
  * This value object decouples the expander interface from the component
  * model, making it independently testable.
  */
-final readonly class RecurrenceInput
+final class RecurrenceInput
 {
     /**
      * @param DateTimeImmutable $dtstart Event/task start date-time
@@ -37,9 +37,9 @@ final readonly class RecurrenceInput
      * @param list<DateTimeImmutable> $rdates Additional occurrence dates beyond RRULE (RDATE)
      */
     public function __construct(
-        public DateTimeImmutable $dtstart,
-        public ?string $rrule = null,
-        public array $exdates = [],
-        public array $rdates = [],
+        public readonly DateTimeImmutable $dtstart,
+        public readonly ?string $rrule = null,
+        public readonly array $exdates = [],
+        public readonly array $rdates = [],
     ) {}
 }
